@@ -36,13 +36,20 @@ export async function getSession() {
 }
 
 export async function getRol() {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return null;
+
   const { data, error } = await supabase
     .from('user_roles')
     .select('role')
+    .eq('user_id', user.id)
     .maybeSingle();
 
-  if (error || !data) return null;
-  return data.role;
+  if (error) {
+    console.error('getRol error:', error);
+    return null;
+  }
+  return data?.role ?? null;
 }
 
 export async function getDestinatarioActual() {
