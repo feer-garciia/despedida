@@ -1,10 +1,23 @@
 :root {
   color-scheme: light;
+
+  /* Paleta editorial */
   --crema: #F3EBDD;
   --blanco-calido: #FAF6EE;
   --rojo: #A6231A;
+  --rojo-suave: #C85A50;
   --tinta: #1A1A1A;
   --sepia: #5C544A;
+  --verde: #2E4A3A;
+  --linea: rgba(26, 26, 26, 0.14);
+  --linea-suave: rgba(26, 26, 26, 0.08);
+
+  /* Papeles de recorte para B-word */
+  --papel-1: #FAF6EE;
+  --papel-2: #EAD9B8;
+  --papel-3: #E8C8C3;
+  --papel-4: #CFDCCB;
+  --papel-5: #E5DAC7;
 }
 
 * {
@@ -17,14 +30,176 @@ html, body {
 }
 
 body {
-  background: var(--crema);
+  background-color: var(--crema);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.085'/%3E%3C/svg%3E");
   color: var(--tinta);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.6;
+  font-family: 'Archivo Variable', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
 input, textarea, button, select {
   font: inherit;
   color: var(--tinta);
+}
+
+a {
+  color: var(--rojo);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  background: rgba(26, 26, 26, 0.06);
+  padding: 0.1em 0.35em;
+}
+
+/* Estilos compartidos del panel administrativo */
+.admin-shell {
+  min-height: 100vh;
+  background-color: var(--crema);
+  background-image: inherit;
+}
+
+.admin-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.5rem;
+  background: var(--blanco-calido);
+  border-bottom: 2px solid var(--tinta);
+}
+
+.admin-bar .marca {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+}
+
+.admin-bar .holly {
+  color: var(--rojo);
+  font-size: 0.9rem;
+}
+
+.admin-bar .separador {
+  color: var(--sepia);
+}
+
+.admin-bar .subtitulo {
+  color: var(--sepia);
+  font-style: italic;
+}
+
+.admin-bar nav {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.admin-bar nav a {
+  text-decoration: none;
+  color: var(--sepia);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.admin-bar nav a.activo {
+  color: var(--tinta);
+  border-bottom-color: var(--rojo);
+  font-weight: 700;
+}
+
+.admin-main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 4rem;
+}
+
+.admin-main h1 {
+  margin: 0 0 1.5rem;
+  font-family: 'Playfair Display Variable', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  border-bottom: 1px solid var(--linea);
+  padding-bottom: 0.6rem;
+}
+
+.editorial-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--blanco-calido);
+  border-top: 2px solid var(--tinta);
+  border-bottom: 1px solid var(--tinta);
+  font-size: 0.92rem;
+}
+
+.editorial-table th {
+  text-align: left;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sepia);
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--tinta);
+}
+
+.editorial-table td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--linea-suave);
+  vertical-align: middle;
+}
+
+.editorial-table tr:last-child td {
+  border-bottom: none;
+}
+
+.btn {
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  border: 1px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--tinta);
+  color: var(--blanco-calido);
+}
+
+.btn-primario {
+  background: var(--rojo);
+  color: var(--blanco-calido);
+  border-color: var(--rojo);
+}
+
+.btn-primario:hover {
+  background: #8A1C15;
+  border-color: #8A1C15;
+  color: var(--blanco-calido);
+}
+
+.btn-peligro {
+  border-color: var(--rojo);
+  color: var(--rojo);
+}
+
+.btn-peligro:hover {
+  background: var(--rojo);
+  color: var(--blanco-calido);
+}
+
+.btn-fantasma {
+  border-color: var(--linea);
+  color: var(--sepia);
 }

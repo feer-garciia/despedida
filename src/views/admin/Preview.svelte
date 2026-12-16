@@ -4,6 +4,7 @@
   import { session } from '../../lib/session.svelte.js';
   import { obtenerCartaAdmin } from '../../lib/cartas.js';
   import CartaRender from '../../components/CartaRender.svelte';
+  import AdminBar from '../../components/AdminBar.svelte';
 
   let { id } = $props();
 
@@ -27,17 +28,7 @@
 </script>
 
 <div class="admin-shell">
-  <header class="admin-bar">
-    <nav>
-      <strong>Panel</strong>
-      <a href="#/admin">Cartas</a>
-      <a href="#/admin/destinatarios">Destinatarios</a>
-    </nav>
-    <div class="bar-actions">
-      <button onclick={() => navigate(`/admin/cartas/${id}`)}>Volver al editor</button>
-      <button onclick={cerrarSesion}>Cerrar sesión</button>
-    </div>
-  </header>
+  <AdminBar active="cartas" />
 
   <main class="preview-wrap">
     {#if cargando}
@@ -54,12 +45,7 @@
 </div>
 
 <style>
-  .admin-shell { min-height: 100vh; background: var(--crema); }
-  .admin-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 0.75rem 1.5rem; background: var(--blanco-calido);
-    border-bottom: 1px solid rgba(26,26,26,0.1);
-  }
+  
   .admin-bar nav { display: flex; gap: 1rem; align-items: center; }
   .admin-bar a { text-decoration: none; color: var(--tinta); font-size: 0.95rem; }
   .bar-actions { display: flex; gap: 0.5rem; }

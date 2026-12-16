@@ -9,22 +9,56 @@
     'Lora Variable',
   ];
 
+  const PAPELES = [
+    'var(--papel-1)',
+    'var(--papel-1)',
+    'var(--papel-2)',
+    'var(--papel-3)',
+    'var(--papel-4)',
+    'var(--papel-5)',
+  ];
+
   function wordStyle(wordIndex) {
     const rng = mulberry32(hashString(`${seed}:w:${wordIndex}`));
 
-    const rot = rng() * 14 - 7;            // -7° a +7°
-    const size = 0.88 + rng() * 0.24;      // 0.88em a 1.12em
-    const y = (rng() * 0.16 - 0.08);       // -0.08em a +0.08em
-    const recorte = rng() < 0.35;          // 35% de palabras con fondo papel
-    const pesoPalabra = Math.round(400 + rng() * 350); // 400 a 750
+    const rot = rng() * 13 - 6.5;               // -6.5° a +6.5°
+    const size = 0.90 + rng() * 0.22;           // 0.90em a 1.12em
+    const y = rng() * 0.12 - 0.06;              // -0.06em a +0.06em
+    const peso = Math.round(400 + rng() * 340); // 400 a 740
 
-    return [
-      `--bw-rot: ${rot.toFixed(2)}deg`,
-      `--bw-size: ${size.toFixed(3)}em`,
-      `--bw-y: ${y.toFixed(3)}em`,
-      `--bw-weight: ${pesoPalabra}`,
-      recorte ? `--bw-bg: var(--blanco-calido)` : `--bw-bg: transparent`,
-    ].join('; ');
+    const dadoRecorte = rng();
+    let bg = 'transparent';
+    let fg = 'inherit';
+    let recorte = false;
+
+    if (dadoRecorte < 0.33) {
+      // 33% de palabras con papel de recorte vintage
+      recorte = true;
+      const sub = rng();
+      if (sub < 0.07) {
+        // Acento sólido rojo editorial (muy ocasional)
+        bg = 'var(--rojo)';
+        fg = 'var(--blanco-calido)';
+      } else if (sub < 0.11) {
+        // Acento sólido verde botánico (raro)
+        bg = 'var(--verde)';
+        fg = 'var(--blanco-calido)';
+      } else {
+        bg = PAPELES[Math.floor(rng() * PAPELES.length)];
+      }
+    }
+
+    return {
+      recorte,
+      style: [
+        `--bw-rot: ${rot.toFixed(2)}deg`,
+        `--bw-size: ${size.toFixed(3)}em`,
+        `--bw-y: ${y.toFixed(3)}em`,
+        `--bw-weight: ${peso}`,
+        `--bw-bg: ${bg}`,
+        `--bw-fg: ${fg}`,
+      ].join('; '),
+    };
   }
 
   function charFont(charIndex) {
@@ -49,7 +83,8 @@
             ch,
             font: charFont(cIdx++),
           }));
-          return { style: wordStyle(wi), chars };
+          const { style, recorte } = wordStyle(wi);
+          return { style, recorte, chars };
         }),
       };
     });
@@ -61,7 +96,11 @@
     {#if li > 0}<br />{/if}
     {#if !line.empty}
       {#each line.words as word, wi}
-        <span class="bw-word" style={word.style}>
+        <span
+          class="bw-word"
+          class:recorte={word.recorte}
+          style={word.style}
+        >
           {#each word.chars as c}
             <span class="bw-char" style:font-family={c.font}>{c.ch}</span>
           {/each}
@@ -80,13 +119,14 @@
     transform-origin: center;
     vertical-align: baseline;
     background: var(--bw-bg, transparent);
-    padding: 0.04em 0.14em;
-    margin: 0 0.02em;
-    line-height: 1.25;
+    color: var(--bw-fg, inherit);
+    line-height: 1.28;
   }
 
-  .bw-word[style*="var(--blanco-calido)"] {
-    border: 1px solid rgba(26, 26, 26, 0.08);
-    box-shadow: 0 1px 0 rgba(26, 26, 26, 0.06);
+  .bw-word.recorte {
+    padding: 0.06em 0.18em;
+    margin: 0 0.03em;
+    border: 1px solid rgba(26, 26, 26, 0.12);
+    box-shadow: 2px 2px 0 rgba(26, 26, 26, 0.06);
   }
 </style>

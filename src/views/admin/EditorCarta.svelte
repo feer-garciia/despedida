@@ -4,6 +4,7 @@
   import { session } from '../../lib/session.svelte.js';
   import { listarDestinatarios } from '../../lib/destinatarios.js';
   import { obtenerCartaAdmin, crearCarta, actualizarCarta, eliminarCarta } from '../../lib/cartas.js';
+  import AdminBar from '../../components/AdminBar.svelte';
 
   let { id } = $props(); // 'nueva' o uuid
 
@@ -93,14 +94,7 @@
 </script>
 
 <div class="admin-shell">
-  <header class="admin-bar">
-    <nav>
-      <strong>Panel</strong>
-      <a href="#/admin">Cartas</a>
-      <a href="#/admin/destinatarios">Destinatarios</a>
-    </nav>
-    <button onclick={cerrarSesion}>Cerrar sesión</button>
-  </header>
+  <AdminBar active="cartas" />
 
   <main class="admin-main">
     <h1>{esNueva ? 'Nueva carta' : 'Editar carta'}</h1>
@@ -157,20 +151,20 @@
         {#if errorMsg}<p class="error">{errorMsg}</p>{/if}
 
         <div class="acciones">
-          <button type="submit" class="primario" disabled={guardando}>
+          <button type="submit" class="btn btn-primario" disabled={guardando}>
             {guardando ? 'Guardando…' : 'Guardar'}
           </button>
 
           {#if !esNueva}
-            <button type="button" onclick={() => navigate(`/admin/cartas/${id}/preview`)}>
+            <button type="button" class="btn" onclick={() => navigate(`/admin/cartas/${id}/preview`)}>
               Previsualizar
             </button>
-            <button type="button" class="peligro" onclick={borrar}>
+            <button type="button" class="btn btn-peligro" onclick={borrar}>
               Eliminar
             </button>
           {/if}
 
-          <button type="button" onclick={() => navigate('/admin')}>Volver</button>
+          <button type="button" class="btn" onclick={() => navigate('/admin')}>Volver</button>
         </div>
       </form>
     {/if}
@@ -178,12 +172,7 @@
 </div>
 
 <style>
-  .admin-shell { min-height: 100vh; background: var(--crema); }
-  .admin-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 0.75rem 1.5rem; background: var(--blanco-calido);
-    border-bottom: 1px solid rgba(26,26,26,0.1);
-  }
+  
   .admin-bar nav { display: flex; gap: 1rem; align-items: center; }
   .admin-bar a { text-decoration: none; color: var(--tinta); font-size: 0.95rem; }
   .admin-main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }

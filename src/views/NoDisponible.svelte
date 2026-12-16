@@ -10,35 +10,53 @@
 </script>
 
 <section class="no-disponible">
-  <h1>Contenido no disponible</h1>
-  <p>Esta carta no está disponible en este momento.</p>
+  <div class="hoja">
+    <p class="codigo" aria-hidden="true">— ✳ —</p>
+    <h1>Contenido no disponible</h1>
+    <p class="texto">Esta carta no está disponible en este momento.</p>
 
-  {#if session.user}
-    <button onclick={cerrarSesion}>Cerrar sesión</button>
-  {:else}
-    <button onclick={() => navigate('/acceso')}>Volver al acceso</button>
-  {/if}
+    {#if session.user}
+      <button class="btn btn-fantasma" onclick={cerrarSesion}>Cerrar sesión</button>
+    {:else}
+      <button class="btn btn-fantasma" onclick={() => navigate('/acceso')}>Volver al acceso</button>
+    {/if}
+  </div>
 </section>
 
 <style>
   .no-disponible {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 4rem 1.5rem;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.25rem;
+  }
+
+  .hoja {
+    max-width: 440px;
+    width: 100%;
+    background: var(--blanco-calido);
+    border-top: 3px solid var(--tinta);
+    border-bottom: 1px solid var(--tinta);
+    padding: 2.25rem 1.75rem;
     text-align: center;
   }
 
-  h1 {
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
+  .codigo {
+    color: var(--rojo);
+    letter-spacing: 0.3em;
+    margin: 0 0 1rem;
   }
 
-  button {
-    margin-top: 1.5rem;
-    padding: 0.6rem 1.2rem;
-    background: transparent;
-    border: 1px solid var(--sepia);
+  h1 {
+    font-family: 'Playfair Display Variable', Georgia, serif;
+    font-size: 1.55rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .texto {
+    font-family: 'Lora Variable', Georgia, serif;
+    font-style: italic;
     color: var(--sepia);
-    cursor: pointer;
+    margin: 0 0 1.75rem;
   }
 </style>

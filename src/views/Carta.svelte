@@ -33,7 +33,7 @@
   <CartaRender carta={carta} nombreReal={session.destinatario?.nombre_real ?? ''} />
 
   <div class="pie">
-    <button class="logout" onclick={cerrarSesion}>Cerrar sesión</button>
+    <button class="btn btn-fantasma" onclick={cerrarSesion}>Cerrar sesión</button>
   </div>
 {/if}
 
@@ -42,20 +42,10 @@
     text-align: center;
     padding: 3rem 1rem;
   }
-
   .pie {
     max-width: 680px;
     margin: 0 auto;
     padding: 0 1.5rem 3rem;
     text-align: right;
-  }
-
-  .logout {
-    background: transparent;
-    border: 1px solid var(--sepia);
-    color: var(--sepia);
-    padding: 0.4rem 0.9rem;
-    font-size: 0.85rem;
-    cursor: pointer;
   }
 </style>
